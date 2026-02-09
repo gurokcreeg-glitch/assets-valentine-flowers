@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Flower Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{font-family:Arial,sans-serif;text-align:center;background-size:cover;background-position:center;background-repeat:no-repeat;padding:20px;transition:background-image .5s ease-in-out;}
+    h1{font-size:26px;color:#fff;text-shadow:2px 2px 5px rgba(0,0,0,0.5);}
+    .card{background:rgba(255,255,255,.95);padding:25px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.25);max-width:90%;margin:20px auto;display:none;animation:fadeIn .5s ease-in-out;}
+    #flowerName{font-size:22px;margin-bottom:10px;}
+    #flowerMeaning{font-size:18px;line-height:1.5;}
+    button{padding:14px 22px;font-size:18px;border:none;border-radius:30px;background-color:#ff4da6;color:#fff;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.3);margin-top:10px;}
+    button:hover{background-color:#e60073;}
+    @keyframes fadeIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
+  </style>
+</head>
+<body>
+  <h1>🌸 Tap to Reveal Your Valentine Flower 🌸</h1>
+  <button onclick="showFlower()">Reveal My Flower</button>
+  <div class="card" id="flowerCard">
+    <h2 id="flowerName"></h2>
+    <p id="flowerMeaning"></p>
+  </div>
+  <script>
+    const flowers=[
+      {name:"🌹 ROSE – The Deep Lover",meaning:"You don’t love halfway. When you fall, it’s loyal, intense, and full of effort. You’re the “forever” type.",bg:"https://images.unsplash.com/photo-1509042239860-f550ce710b93"},
+      {name:"🌺 GUMAMELA – The Gentle Heart",meaning:"Soft outside, strong inside. Tahimik ka magmahal, pero grabe ang care at consistency mo.",bg:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6"},
+      {name:"🌻 SUNFLOWER – The Walking Green Flag",meaning:"Warm, cheerful, and emotionally safe. People feel happy and comfortable around you.",bg:"https://images.unsplash.com/photo-1508747703725-719777637510"},
+      {name:"🌷 TULIP – The Hopeless Romantic",meaning:"You believe in love letters, playlists, and late-night talks. Soft heart, soft life.",bg:"https://images.unsplash.com/photo-1524594154908-edd600caa3d1"},
+      {name:"🌼 DAISY – The Friendly Charmer",meaning:"Easy to talk to, naturally sweet, and lowkey flirt without trying.",bg:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"},
+      {name:"🌸 LAVENDER – The Calm Comfort",meaning:"You bring peace to people’s lives. Loving you feels safe and gentle.",bg:"https://images.unsplash.com/photo-1505483531331-6e3d45b7f0c5"},
+      {name:"💮 LILY – The Pure Heart",meaning:"You love sincerely and value emotional connection over grand gestures.",bg:"https://images.unsplash.com/photo-1490750967868-88aa4486c946"},
+      {name:"🌺 ORCHID – The Mysterious Lover",meaning:"Elegant, quiet, and a little hard to read. But once someone understands you, they’re hooked.",bg:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6"},
+      {name:"🌷 CARNATION – The Thoughtful One",meaning:"You show love through small, meaningful actions. Not loud, but deeply felt.",bg:"https://images.unsplash.com/photo-1492724441997-5dc865305da7"},
+      {name:"🌼 BABY’S BREATH – The Soft Soul",meaning:"You love in subtle ways. Quiet support, silent prayers, and genuine presence.",bg:"https://images.unsplash.com/photo-1468327768560-75b778cbb551"},
+      {name:"🌻 MARIGOLD – The Loyal Flame",meaning:"Protective, devoted, and strong. You stand by the people you love.",bg:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6"},
+      {name:"🌺 HIBISCUS – The Passionate Heart",meaning:"You love with emotion and intensity. Sweet today, dramatic tomorrow — but always real.",bg:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"},
+      {name:"🌸 PEONY – The Romantic Dreamer",meaning:"You imagine future dates, anniversaries, and cute moments before they even happen.",bg:"https://images.unsplash.com/photo-1526045612212-70caf35c14df"},
+      {name:"🌹 CAMELLIA – The Silent Admirer",meaning:"You might not confess easily, but when you love, it’s deep and lasting.",bg:"https://images.unsplash.com/photo-1492724441997-5dc865305da7"},
+      {name:"🌷 LOTUS – The Self-Love Bloom",meaning:"You’ve grown through a lot. You value peace, healing, and a love that’s healthy.",bg:"https://images.unsplash.com/photo-1502082553048-f009c37129b9"},
+      {name:"🌼 SUNDAISY – The Happy Crush",meaning:"You enjoy kilig moments and cute connections without pressure.",bg:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"},
+      {name:"🌺 ANEMONE – The Unexpected Catch",meaning:"You seem chill, but your personality is surprisingly lovable once people get close.",bg:"https://images.unsplash.com/photo-1526045612212-70caf35c14df"},
+      {name:"🌸 SAKURA (Cherry Blossom) – The Soft Moment",meaning:"You value memories, deep talks, and beautiful but simple love stories.",bg:"https://images.unsplash.com/photo-1490750967868-88aa4486c946"},
+      {name:"🌻 DAHLIA – The Bold Romantic",meaning:"Confident, expressive, and not afraid to show affection.",bg:"https://images.unsplash.com/photo-1508747703725-719777637510"},
+      {name:"🌷 FORGET-ME-NOT – The Unforgettable Love",meaning:"Once someone meets you, they never really forget you.",bg:"https://images.unsplash.com/photo-1468327768560-75b778cbb551"}
+    ];
+
+    let alreadyRevealed=false;
+
+    function showFlower(){
+      if(alreadyRevealed)return;
+      alreadyRevealed=true;
+      const random=flowers[Math.floor(Math.random()*flowers.length)];
+      document.getElementById("flowerName").innerText=random.name;
+      document.getElementById("flowerMeaning").innerText=random.meaning;
+      document.body.style.backgroundImage=`url('${random.bg}')`;
+      document.getElementById("flowerCard").style.display="block";
+      const btn=document.querySelector("button");
+      btn.innerText="🌸 Flower Revealed";
+      btn.disabled=true;
+      btn.style.backgroundColor="#999";
+      btn.style.cursor="not-allowed";
+    }
+  </script>
+</body>
+</html>
